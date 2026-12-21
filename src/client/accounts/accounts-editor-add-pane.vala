@@ -177,6 +177,7 @@ internal class Accounts.EditorAddPane : Accounts.EditorPane {
         account.incoming.credentials = new Gale.Credentials(PASSWORD, address);
 
         string? message = null;
+        Gale.ProblemReport? report = null;
         try {
             yield this.editor.application.engine.sign_in_to_gmail(
                 account, cancellable
@@ -206,6 +207,7 @@ internal class Accounts.EditorAddPane : Accounts.EditorPane {
                 // Translators: In-app notification label for a
                 // generic error creating an account
                 message = _("An unexpected problem occurred");
+                report = new Gale.ProblemReport(err);
                 try {
                     yield Gale.Engine.sign_out_of_gmail(account, null);
                 } catch (GLib.Error sign_out_err) {
@@ -223,7 +225,7 @@ internal class Accounts.EditorAddPane : Accounts.EditorPane {
         if (message == null) {
             this.editor.account_added(account);
         } else {
-            show_error(message);
+            show_error(message, report);
         }
     }
 
@@ -260,14 +262,18 @@ internal class Accounts.EditorAddPane : Accounts.EditorPane {
         this.editor.push_pane(this.servers_pane);
     }
 
-    private void show_error(string message) {
-        this.editor.add_toast(
-            new Adw.Toast(
-                // Translators: In-app notification label, the
-                // string substitution is a more detailed reason.
-                _("Account not created: %s").printf(message)
-            )
+    private void show_error(string message,
+                            Gale.ProblemReport? report = null) {
+        var toast = new Adw.Toast(
+            // Translators: In-app notification label, the
+            // string substitution is a more detailed reason.
+            _("Account not created: %s").printf(message)
         );
+        if (report != null) {
+            this.editor.add_problem_toast(toast, report);
+        } else {
+            this.editor.add_toast(toast);
+        }
     }
 
     private void update_operation_ui(bool is_running) {

@@ -227,6 +227,24 @@ public class Accounts.Editor : Adw.Dialog {
     }
 
     /**
+     * Displays an in-app notification about an unexpected problem.
+     *
+     * The notification has a button for viewing the technical details.
+     */
+    internal void add_problem_toast(Adw.Toast toast,
+                                    Gale.ProblemReport report) {
+        // Translators: In-app notification button label for viewing
+        // technical details about a problem
+        toast.button_label = _("Details");
+        toast.button_clicked.connect(() => {
+                new Dialogs.ProblemDetailsDialog(
+                    this.application, report
+                ).present(this);
+            });
+        add_toast(toast);
+    }
+
+    /**
      * Prompts for pinning a certificate using the certificate manager.
      *
      * This provides a thing wrapper around {@link

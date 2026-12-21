@@ -145,6 +145,7 @@ internal class Accounts.EditorAddServersPane : EditorPane {
         ServiceInformationWidget? to_focus = null;
         bool focus_login = true;
         string? message = null;
+        Gale.ProblemReport? report = null;
         bool is_valid = false;
 
         Gale.Engine engine = this.editor.application.engine;
@@ -227,6 +228,7 @@ internal class Accounts.EditorAddServersPane : EditorPane {
                 // Translators: In-app notification label for a
                 // generic error creating an account
                 message = _("An unexpected problem occurred");
+                report = new Gale.ProblemReport(err);
             }
         }
 
@@ -251,13 +253,16 @@ internal class Accounts.EditorAddServersPane : EditorPane {
             to_focus.focus_server();
         }
         if (message != null) {
-            this.editor.add_toast(
-                new Adw.Toast(
-                    // Translators: In-app notification label, the
-                    // string substitution is a more detailed reason.
-                    _("Account not created: %s").printf(message)
-                )
+            var toast = new Adw.Toast(
+                // Translators: In-app notification label, the
+                // string substitution is a more detailed reason.
+                _("Account not created: %s").printf(message)
             );
+            if (report != null) {
+                this.editor.add_problem_toast(toast, report);
+            } else {
+                this.editor.add_toast(toast);
+            }
         }
     }
 
