@@ -1,7 +1,7 @@
 {
     "app-id": "io.github.dragosboca.Gale.Devel",
     "runtime": "org.gnome.Platform",
-    "runtime-version": "master",
+    "runtime-version": "51",
     "sdk": "org.gnome.Sdk",
     "command": "gale",
     "desktop-file-name-suffix": " (Development)",
@@ -25,7 +25,6 @@
         "--filesystem=xdg-cache/evolution/addressbook:ro",
         "--metadata=X-DConf=migrate-path=/io/github/dragosboca/Gale/",
         "--filesystem=~/.config/gale:ro",
-        "--filesystem=~/.var/app/io.github.dragosboca.Gale/config/gale:ro",
         "--filesystem=xdg-download:rw",
         "--filesystem=/tmp"
     ],

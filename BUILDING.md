@@ -154,6 +154,26 @@ sign-in works, and
 [docs/google-oauth-verification.md](docs/google-oauth-verification.md)
 for getting such a client verified by Google.
 
+Building a Flatpak
+------------------
+
+`io.github.dragosboca.Gale.json` builds a development Flatpak on the
+GNOME 51 runtime. With `flatpak-builder` and the `org.gnome.Sdk//51`
+and `org.gnome.Platform//51` runtimes from Flathub installed:
+
+```
+flatpak-builder --user --install --force-clean \
+    _flatpak io.github.dragosboca.Gale.json
+flatpak run io.github.dragosboca.Gale.Devel
+```
+
+This builds about a dozen dependencies first and runs the tests, so
+the first build takes a while.
+
+A Flatpak keeps its settings under `~/.var/app`. For Gmail sign-in
+with your own client, save the JSON file as
+`~/.var/app/io.github.dragosboca.Gale.Devel/config/gale/google-oauth-client.json`.
+
 Testing the user interface
 --------------------------
 
