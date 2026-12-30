@@ -91,29 +91,66 @@ It must state, accurately:
 
 ## 5. Demo video
 
-An unlisted YouTube video, in English, showing:
+An unlisted YouTube video, in English. Reviewers reject videos that
+don't prove the need for the full `https://mail.google.com/` scope
+(first submission, December 2026). It must show:
 
 - [ ] The full sign-in flow, with the browser address bar visible so
       the **client ID** can be read in the consent URL.
-- [ ] The consent screen showing the app name and the requested
-      scopes.
-- [ ] Each use of the scope: reading mail, sending, labelling or
-      archiving, and Empty Trash (permanent delete).
+- [ ] The consent screen with the app name and **all scopes fully
+      expanded**: click "Show all services" so every scope is
+      readable.
+- [ ] Every feature that uses the scope: reading, sending, drafts,
+      labelling, archiving, moving to Trash and Spam.
+- [ ] Each change **reflected in Gmail on the web** for the same
+      account, side by side or right after the action in the app.
+- [ ] **Permanent deletion**: Empty Trash in the app, then search
+      *All Mail and Trash* in Gmail to show the messages are purged.
+      This is the evidence that narrower scopes won't do.
+- [ ] The scopes requested in the video match the ones configured in
+      the Cloud Console exactly (`https://mail.google.com/`, `openid`,
+      `email`).
+
+Suggested shot list:
+
+1. Start with no accounts, add a Gmail account, browser opens with
+   the address bar visible.
+2. Consent screen, "Show all services", pause, grant.
+3. Mail syncs; open a message, show the same message in Gmail.
+4. Send a message, show it in Gmail's Sent. Save a draft, show it in
+   Gmail's Drafts.
+5. Add a label and archive; show both in Gmail.
+6. Delete a message; show it in Gmail's Trash.
+7. Empty Trash in the app; search All Mail and Trash in Gmail, the
+   message is gone. Say that permanent deletion needs the full scope.
+
+Reply to the reviewers' email thread with the video link; don't open
+a new submission.
 
 ## 6. Security assessment (CASA)
 
-Google requires an annual third-party security assessment (CASA) for
-restricted scopes when the app accesses that data **from or through a
-server**. All data here stays on the user's device, so the assessment
-should not apply. Confirm this with the verification team when you
-submit, and say plainly in the form that there is no server-side
-component. Note that Google's wording also covers having the
-*capability* to access data through a server.
+Google's policy text says the annual third-party security assessment
+(CASA) for restricted scopes applies when the app accesses that data
+**from or through a server**. All data here stays on the user's
+device, so the assessment arguably should not apply. Note that
+Google's wording also covers having the *capability* to access data
+through a server.
 
-Anything that sends mail data off the device would bring the
-assessment back, along with a yearly fee to an authorised lab. That
-includes a sync service, push relays, or telemetry that contains
-message data.
+Narrowing the scope doesn't avoid the question: every scope that can
+read Gmail (`gmail.readonly`, `gmail.modify`, `https://mail.google.com/`)
+is restricted.
+
+Status (December 2026): asked during the first submission, the
+reviewers replied with the generic rule, that restricted scopes
+require an assessment. A follow-up describing the app as device-only,
+with no server, backend, sync, push relay or telemetry, was sent on
+2026-12-30 asking for a specific ruling. Until they confirm an
+exemption, plan for the assessment: a yearly review by an authorised
+lab, which charges a fee.
+
+Anything that sends mail data off the device would make the
+assessment unavoidable. That includes a sync service, push relays, or
+telemetry that contains message data.
 
 ## 7. Submit and maintain
 
